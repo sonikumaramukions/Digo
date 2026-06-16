@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>ERP Overview | ERP Security Portal</title>
+  <meta name="description" content="What is ERP? Benefits, popular platforms, and security considerations for enterprise resource planning systems."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+<div id="nav-placeholder"></div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="section-badge"><i data-lucide="database" class="w-3 h-3"></i> ERP Overview</div>
+  <h1 class="text-4xl md:text-6xl font-black mb-4">What is <span class="gradient-text">ERP?</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto">Enterprise Resource Planning — the backbone of modern business operations and a prime target for cyber threats.</p>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+
+  <!-- Definition -->
+  <div class="glass-card rounded-2xl p-8 mb-12 reveal border border-cyan-500/20">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-4">Enterprise Resource Planning</h2>
+        <p class="text-gray-300 leading-relaxed mb-6">ERP is a centralized system that integrates and manages all core business processes across an organization. It acts as a single source of truth for financial data, human resources, supply chain, and customer interactions — making it one of the most critical and targeted systems in any enterprise.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="info-tag tag-blue"><i data-lucide="check-circle" class="w-3 h-3"></i>Centralized Data</span>
+          <span class="info-tag tag-purple"><i data-lucide="zap" class="w-3 h-3"></i>Process Automation</span>
+          <span class="info-tag tag-green"><i data-lucide="bar-chart-2" class="w-3 h-3"></i>Real-time Reporting</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-center hover:border-cyan-500/50 transition-all">
+          <i data-lucide="dollar-sign" class="w-8 h-8 text-cyan-400 mx-auto mb-2"></i>
+          <div class="font-semibold text-white text-sm">Finance</div>
+          <div class="text-gray-400 text-xs">Ledger, Payroll, AR/AP</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-center hover:border-purple-500/50 transition-all">
+          <i data-lucide="users" class="w-8 h-8 text-purple-400 mx-auto mb-2"></i>
+          <div class="font-semibold text-white text-sm">Human Resources</div>
+          <div class="text-gray-400 text-xs">Employee, Payroll, Onboarding</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-center hover:border-blue-500/50 transition-all">
+          <i data-lucide="shopping-cart" class="w-8 h-8 text-blue-400 mx-auto mb-2"></i>
+          <div class="font-semibold text-white text-sm">Procurement</div>
+          <div class="text-gray-400 text-xs">Purchase Orders, Vendors</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-center hover:border-green-500/50 transition-all">
+          <i data-lucide="package" class="w-8 h-8 text-green-400 mx-auto mb-2"></i>
+          <div class="font-semibold text-white text-sm">Inventory</div>
+          <div class="text-gray-400 text-xs">Stock, Warehouse, Logistics</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-center hover:border-orange-500/50 transition-all">
+          <i data-lucide="factory" class="w-8 h-8 text-orange-400 mx-auto mb-2"></i>
+          <div class="font-semibold text-white text-sm">Manufacturing</div>
+          <div class="text-gray-400 text-xs">Production, BOM, MRP</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-center hover:border-pink-500/50 transition-all">
+          <i data-lucide="headphones" class="w-8 h-8 text-pink-400 mx-auto mb-2"></i>
+          <div class="font-semibold text-white text-sm">Customer Mgmt</div>
+          <div class="text-gray-400 text-xs">CRM, Sales, Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benefits -->
+  <div class="mb-16 reveal">
+    <h2 class="text-2xl font-bold text-white mb-8 text-center">Key <span class="gradient-text">Benefits</span></h2>
+    <div class="grid md:grid-cols-5 gap-4">
+      <div class="glass-card rounded-2xl p-6 border border-white/08 text-center hover:border-cyan-500/40 transition-all hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="database" class="w-6 h-6 text-cyan-400"></i>
+        </div>
+        <div class="font-semibold text-white text-sm mb-1">Centralized Data</div>
+        <div class="text-gray-500 text-xs">Single source of truth across departments</div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 text-center hover:border-purple-500/40 transition-all hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="brain" class="w-6 h-6 text-purple-400"></i>
+        </div>
+        <div class="font-semibold text-white text-sm mb-1">Better Decisions</div>
+        <div class="text-gray-500 text-xs">Data-driven insights in real time</div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 text-center hover:border-blue-500/40 transition-all hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="zap" class="w-6 h-6 text-blue-400"></i>
+        </div>
+        <div class="font-semibold text-white text-sm mb-1">Automation</div>
+        <div class="text-gray-500 text-xs">Streamline repetitive processes</div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 text-center hover:border-green-500/40 transition-all hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="trending-down" class="w-6 h-6 text-green-400"></i>
+        </div>
+        <div class="font-semibold text-white text-sm mb-1">Reduced Costs</div>
+        <div class="text-gray-500 text-xs">Lower operational overhead</div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 text-center hover:border-orange-500/40 transition-all hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="activity" class="w-6 h-6 text-orange-400"></i>
+        </div>
+        <div class="font-semibold text-white text-sm mb-1">Real-time Reports</div>
+        <div class="text-gray-500 text-xs">Live dashboards and analytics</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular ERP Platforms -->
+  <div class="reveal">
+    <h2 class="text-2xl font-bold text-white mb-8 text-center">Popular ERP <span class="gradient-text">Platforms</span></h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-6 border border-white/08 hover:border-blue-500/40 transition-all hover:-translate-y-2 group cursor-pointer">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-black text-xl">S</div>
+          <div><div class="font-bold text-white text-lg">SAP</div><div class="text-gray-400 text-sm">SAP S/4HANA</div></div>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">World's leading enterprise ERP. Powers 77% of global transaction revenue. Critical infrastructure for Fortune 500 companies.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="info-tag tag-blue">Finance</span><span class="info-tag tag-purple">ABAP</span><span class="info-tag tag-green">HANA DB</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 hover:border-red-500/40 transition-all hover:-translate-y-2 group cursor-pointer">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center text-white font-black text-xl">O</div>
+          <div><div class="font-bold text-white text-lg">Oracle ERP</div><div class="text-gray-400 text-sm">Oracle Fusion Cloud</div></div>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Enterprise cloud ERP with advanced financial management, supply chain, and HR capabilities built on Oracle Cloud.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="info-tag tag-red">Oracle DB</span><span class="info-tag tag-orange">Cloud</span><span class="info-tag tag-blue">ERP Cloud</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 hover:border-cyan-500/40 transition-all hover:-translate-y-2 group cursor-pointer">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-black text-xl">M</div>
+          <div><div class="font-bold text-white text-lg">Microsoft D365</div><div class="text-gray-400 text-sm">Dynamics 365</div></div>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Microsoft's cloud-based ERP and CRM suite integrated with Azure, Office 365, Power BI, and Teams for seamless collaboration.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="info-tag tag-blue">Azure</span><span class="info-tag tag-purple">Power BI</span><span class="info-tag tag-green">CRM</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 hover:border-purple-500/40 transition-all hover:-translate-y-2 group cursor-pointer">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white font-black text-xl">Od</div>
+          <div><div class="font-bold text-white text-lg">Odoo</div><div class="text-gray-400 text-sm">Open Source ERP</div></div>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Open-source ERP with modular apps for SMEs. Covers CRM, accounting, manufacturing, inventory, and eCommerce.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="info-tag tag-purple">Python</span><span class="info-tag tag-green">Open Source</span><span class="info-tag tag-blue">Modular</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-white/08 hover:border-green-500/40 transition-all hover:-translate-y-2 group cursor-pointer">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white font-black text-xl">N</div>
+          <div><div class="font-bold text-white text-lg">NetSuite</div><div class="text-gray-400 text-sm">Oracle NetSuite</div></div>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Cloud-native ERP by Oracle for fast-growing companies. Integrated financial management, CRM, and e-commerce platform.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="info-tag tag-green">Cloud-native</span><span class="info-tag tag-blue">SaaS</span><span class="info-tag tag-orange">Finance</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-6 border border-red-500/20 bg-red-500/05 hover:border-red-500/50 transition-all hover:-translate-y-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/10 border border-red-500/30 flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-7 h-7 text-red-400"></i>
+          </div>
+          <div><div class="font-bold text-red-400 text-lg">Why ERP Security?</div><div class="text-gray-400 text-sm">Critical Attack Surface</div></div>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">ERP systems contain the most sensitive data: financials, payroll, PII, and trade secrets. A breach can result in $millions in losses and regulatory penalties.</p>
+        <a href="architecture.html" class="info-tag tag-red cursor-pointer hover:bg-red-500/20 transition-colors">View Security Architecture →</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="py-10 px-6 border-t border-white/05 text-center text-gray-500 text-sm">
+  ERP Security Architecture Portal — Built for CISOs, Security Architects & SOC Analysts
+</footer>
+
+<script src="nav.js"></script>
+<script src="main.js"></script>
+<script>injectNav('erp-intro.html');</script>
+</body>
+</html>

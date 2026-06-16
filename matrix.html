@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Responsibility Matrix | ERP Security Portal</title>
+  <meta name="description" content="ERP Security Responsibility Matrix — who does what across Developer, ERP User, and Security Professional roles."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="section-badge"><i data-lucide="table" class="w-3 h-3"></i> RACI Matrix</div>
+  <h1 class="text-4xl md:text-5xl font-black mb-4">Security Responsibility <span class="gradient-text">Matrix</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto">Clear ownership of every ERP security domain across all three critical roles.</p>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+
+  <!-- Role Legend -->
+  <div class="grid md:grid-cols-3 gap-4 mb-10 reveal">
+    <div class="glass-card rounded-xl p-5 border border-blue-500/30 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mx-auto mb-3"><i data-lucide="code-2" class="w-7 h-7 text-white"></i></div>
+      <h3 class="font-bold text-blue-400 text-lg mb-1">Developer</h3>
+      <p class="text-gray-400 text-sm">Builds secure ERP applications, implements controls at code level, and maintains secure SDLC practices.</p>
+    </div>
+    <div class="glass-card rounded-xl p-5 border border-purple-500/30 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mx-auto mb-3"><i data-lucide="user" class="w-7 h-7 text-white"></i></div>
+      <h3 class="font-bold text-purple-400 text-lg mb-1">ERP User</h3>
+      <p class="text-gray-400 text-sm">Day-to-day operator of ERP modules. Responsible for secure usage, reporting anomalies, and MFA compliance.</p>
+    </div>
+    <div class="glass-card rounded-xl p-5 border border-red-500/30 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-rose-700 flex items-center justify-center mx-auto mb-3"><i data-lucide="shield" class="w-7 h-7 text-white"></i></div>
+      <h3 class="font-bold text-red-400 text-lg mb-1">Security Professional</h3>
+      <p class="text-gray-400 text-sm">SOC analyst, security architect, or CISO responsible for monitoring, policy, incident response, and audits.</p>
+    </div>
+  </div>
+
+  <!-- Legend Key -->
+  <div class="flex flex-wrap gap-4 mb-8 reveal">
+    <div class="flex items-center gap-2 text-sm"><span class="w-6 h-6 rounded-full bg-green-500/20 border border-green-500/50 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-green-400"></i></span><span class="text-gray-300">Primary Owner</span></div>
+    <div class="flex items-center gap-2 text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 border border-yellow-500/50 flex items-center justify-center"><i data-lucide="minus" class="w-3 h-3 text-yellow-400"></i></span><span class="text-gray-300">Contributor</span></div>
+    <div class="flex items-center gap-2 text-sm"><span class="w-6 h-6 rounded-full bg-gray-700/50 border border-gray-600/50 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3 text-gray-500"></i></span><span class="text-gray-300">Not Responsible</span></div>
+  </div>
+
+  <!-- Matrix Table -->
+  <div class="glass-card rounded-2xl border border-white/08 overflow-hidden mb-12 reveal">
+    <div class="overflow-x-auto">
+      <table class="cyber-table">
+        <thead>
+          <tr>
+            <th class="w-64">Security Domain</th>
+            <th class="text-center"><div class="flex items-center justify-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-blue-400"></i><span class="text-blue-400">Developer</span></div></th>
+            <th class="text-center"><div class="flex items-center justify-center gap-2"><i data-lucide="user" class="w-4 h-4 text-purple-400"></i><span class="text-purple-400">ERP User</span></div></th>
+            <th class="text-center"><div class="flex items-center justify-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-red-400"></i><span class="text-red-400">Security Pro</span></div></th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Detailed Responsibility Blocks -->
+  <div class="grid md:grid-cols-3 gap-6 reveal">
+    <div id="dev-block" class="glass-card rounded-2xl p-6 border border-blue-500/20"></div>
+    <div id="user-block" class="glass-card rounded-2xl p-6 border border-purple-500/20"></div>
+    <div id="sec-block" class="glass-card rounded-2xl p-6 border border-red-500/20"></div>
+  </div>
+
+</main>
+
+<footer class="py-10 px-6 border-t border-white/05 text-center text-gray-500 text-sm">ERP Security Architecture Portal</footer>
+
+<script src="nav.js"></script><script src="main.js"></script>
+<script>
+injectNav('matrix.html');
+// P=primary, C=contributor, N=none
+const matrix = [
+  {domain:'Secure Coding', icon:'code-2', desc:'Writing vulnerability-free ERP code', dev:'P', user:'N', sec:'C'},
+  {domain:'RBAC Configuration', icon:'users', desc:'Defining roles and access permissions', dev:'C', user:'N', sec:'P'},
+  {domain:'Access Reviews', icon:'eye', desc:'Quarterly reviews of user permissions', dev:'N', user:'C', sec:'P'},
+  {domain:'SIEM Monitoring', icon:'search', desc:'Real-time alert triage and correlation', dev:'N', user:'N', sec:'P'},
+  {domain:'Incident Response', icon:'alert-triangle', desc:'Responding to active security incidents', dev:'C', user:'C', sec:'P'},
+  {domain:'Audit Compliance', icon:'file-text', desc:'Ensuring regulatory compliance (SOX, GDPR)', dev:'C', user:'C', sec:'P'},
+  {domain:'Phishing Awareness', icon:'mail-x', desc:'Recognizing and reporting phishing', dev:'C', user:'P', sec:'C'},
+  {domain:'Role Assignment', icon:'key', desc:'Requesting and granting ERP roles', dev:'N', user:'C', sec:'P'},
+  {domain:'Patch Management', icon:'refresh-cw', desc:'Applying OS and application patches', dev:'C', user:'N', sec:'P'},
+  {domain:'WAF Rule Management', icon:'shield-check', desc:'Creating and tuning WAF rules', dev:'C', user:'N', sec:'P'},
+  {domain:'Data Classification', icon:'tag', desc:'Labeling sensitive ERP data assets', dev:'C', user:'C', sec:'P'},
+  {domain:'MFA Enrollment', icon:'smartphone', desc:'Enrolling and maintaining MFA devices', dev:'N', user:'P', sec:'C'},
+];
+
+const cell = (v) => {
+  if(v==='P') return `<div class="flex justify-center"><span class="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/50 flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400"></i></span></div>`;
+  if(v==='C') return `<div class="flex justify-center"><span class="w-7 h-7 rounded-full bg-yellow-500/20 border border-yellow-500/50 flex items-center justify-center"><i data-lucide="minus" class="w-3.5 h-3.5 text-yellow-400"></i></span></div>`;
+  return `<div class="flex justify-center"><span class="w-7 h-7 rounded-full bg-gray-800/80 border border-gray-600/30 flex items-center justify-center"><i data-lucide="x" class="w-3.5 h-3.5 text-gray-600"></i></span></div>`;
+};
+
+document.getElementById('matrixBody').innerHTML = matrix.map(r=>`
+  <tr>
+    <td>
+      <div class="flex items-center gap-3">
+        <i data-lucide="${r.icon}" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+        <div>
+          <div class="font-medium text-white text-sm">${r.domain}</div>
+          <div class="text-gray-500 text-xs">${r.desc}</div>
+        </div>
+      </div>
+    </td>
+    <td>${cell(r.dev)}</td>
+    <td>${cell(r.user)}</td>
+    <td>${cell(r.sec)}</td>
+  </tr>`).join('');
+lucide.createIcons();
+
+const devItems = matrix.filter(r=>r.dev==='P').map(r=>r.domain);
+const userItems = matrix.filter(r=>r.user==='P').map(r=>r.domain);
+const secItems = matrix.filter(r=>r.sec==='P').map(r=>r.domain);
+
+const renderBlock = (id, title, color, icon, items, extras) => {
+  document.getElementById(id).innerHTML = `
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl bg-${color}-500/10 border border-${color}-500/30 flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5 text-${color}-400"></i></div>
+      <div class="font-bold text-${color}-400">${title} Owns</div>
+    </div>
+    <div class="space-y-2 mb-4">${items.map(i=>`<div class="flex items-center gap-2 text-sm text-gray-300"><span class="text-${color}-400">▸</span>${i}</div>`).join('')}</div>
+    <div class="border-t border-white/08 pt-4 text-xs text-gray-500">${extras}</div>`;
+};
+
+renderBlock('dev-block','Developer','blue','code-2', devItems.length?devItems:['Secure Coding Practices'],
+  'Also contributes to: RBAC design, incident response, patch coordination');
+renderBlock('user-block','ERP User','purple','user', userItems.length?userItems:['Phishing Awareness','MFA Enrollment'],
+  'Also contributes to: access reviews, incident reporting, audit trail');
+renderBlock('sec-block','Security Team','red','shield', secItems.length?secItems:['SIEM Monitoring','Incident Response','Compliance'],
+  'Also contributes to: code review, developer training, WAF tuning');
+lucide.createIcons();
+</script>
+</body>
+</html>

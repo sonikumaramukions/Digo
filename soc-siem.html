@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>SOC / SIEM / SOAR | ERP Security Portal</title>
+  <meta name="description" content="Security Operations Center, SIEM, and SOAR architecture for ERP threat detection and automated response."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="section-badge"><i data-lucide="activity" class="w-3 h-3"></i> Security Operations</div>
+  <h1 class="text-4xl md:text-5xl font-black mb-4">SOC / SIEM / <span class="gradient-text">SOAR</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto">The most critical cybersecurity infrastructure for ERP threat detection and automated response.</p>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+
+  <!-- Architecture Flow -->
+  <div class="glass-card rounded-2xl p-8 border border-cyan-500/15 mb-12 reveal">
+    <h2 class="text-xl font-bold text-white mb-8 text-center">Security Operations Architecture</h2>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-4 flex-wrap">
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center"><i data-lucide="layers" class="w-8 h-8 text-blue-400"></i></div>
+        <span class="text-blue-400 font-semibold text-sm">ERP Layers</span>
+        <span class="text-gray-500 text-xs">8 security layers</span>
+      </div>
+      <div class="hidden md:block text-gray-600">→</div>
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center"><i data-lucide="file-text" class="w-8 h-8 text-purple-400"></i></div>
+        <span class="text-purple-400 font-semibold text-sm">Log Collection</span>
+        <span class="text-gray-500 text-xs">Forwarders / APIs</span>
+      </div>
+      <div class="hidden md:block text-gray-600">→</div>
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-cyan-500/10 border-2 border-cyan-500/40 flex items-center justify-center animate-pulse-glow"><i data-lucide="search" class="w-10 h-10 text-cyan-400"></i></div>
+        <span class="text-cyan-400 font-bold text-sm">SIEM</span>
+        <span class="text-gray-500 text-xs">Correlate & Detect</span>
+      </div>
+      <div class="hidden md:block text-gray-600">→</div>
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center"><i data-lucide="eye" class="w-8 h-8 text-red-400"></i></div>
+        <span class="text-red-400 font-semibold text-sm">SOC</span>
+        <span class="text-gray-500 text-xs">Human Analysis</span>
+      </div>
+      <div class="hidden md:block text-gray-600">→</div>
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center"><i data-lucide="zap" class="w-8 h-8 text-orange-400"></i></div>
+        <span class="text-orange-400 font-semibold text-sm">SOAR</span>
+        <span class="text-gray-500 text-xs">Auto Response</span>
+      </div>
+      <div class="hidden md:block text-gray-600">→</div>
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-green-500/10 border border-green-500/30 flex items-center justify-center"><i data-lucide="check-circle" class="w-8 h-8 text-green-400"></i></div>
+        <span class="text-green-400 font-semibold text-sm">Remediated</span>
+        <span class="text-gray-500 text-xs">Threat neutralized</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIEM Section -->
+  <div class="mb-12 reveal">
+    <div class="section-badge mb-4"><i data-lucide="search" class="w-3 h-3"></i> SIEM</div>
+    <h2 class="text-2xl font-black text-white mb-2">Security Information & <span class="gradient-text">Event Management</span></h2>
+    <p class="text-gray-400 mb-8">SIEM collects, correlates, and analyzes log data from every ERP layer to detect threats in real time.</p>
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Log Sources -->
+      <div class="glass-card rounded-2xl p-6 border border-white/08">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="database" class="w-5 h-5 text-purple-400"></i>Log Sources → SIEM</h3>
+        <div class="space-y-2" id="logSources"></div>
+      </div>
+      <!-- SIEM Tools -->
+      <div class="glass-card rounded-2xl p-6 border border-white/08">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="tool" class="w-5 h-5 text-cyan-400"></i>Enterprise SIEM Platforms</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 p-3 rounded-xl glass-card border border-orange-500/20 hover:border-orange-500/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-yellow-600 flex items-center justify-center text-white font-black text-xs">SP</div>
+            <div><div class="font-semibold text-white">Splunk Enterprise Security</div><div class="text-gray-400 text-xs">Industry leader, powerful correlation rules</div></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl glass-card border border-blue-500/20 hover:border-blue-500/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-black text-xs">QR</div>
+            <div><div class="font-semibold text-white">IBM QRadar</div><div class="text-gray-400 text-xs">AI-powered threat detection, UEBA</div></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl glass-card border border-cyan-500/20 hover:border-cyan-500/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-black text-xs">MS</div>
+            <div><div class="font-semibold text-white">Microsoft Sentinel</div><div class="text-gray-400 text-xs">Cloud-native SIEM with built-in SOAR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOC Section -->
+  <div class="mb-12 reveal">
+    <div class="section-badge mb-4"><i data-lucide="eye" class="w-3 h-3"></i> SOC</div>
+    <h2 class="text-2xl font-black text-white mb-2">Security Operations <span class="gradient-text">Center</span></h2>
+    <p class="text-gray-400 mb-8">The SOC is the team that monitors, detects, investigates, and responds to cybersecurity incidents 24/7.</p>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-5 border border-red-500/20 hover:-translate-y-1 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mb-3"><i data-lucide="monitor" class="w-5 h-5 text-red-400"></i></div>
+        <h4 class="font-bold text-white text-sm mb-2">Monitor Alerts</h4>
+        <p class="text-gray-400 text-xs">24/7 surveillance of SIEM dashboards, threat feeds, and security alerts across all ERP layers.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border border-yellow-500/20 hover:-translate-y-1 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center mb-3"><i data-lucide="search" class="w-5 h-5 text-yellow-400"></i></div>
+        <h4 class="font-bold text-white text-sm mb-2">Investigate Incidents</h4>
+        <p class="text-gray-400 text-xs">Triage alerts, determine false positives, and perform deep-dive forensic investigation of real threats.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border border-orange-500/20 hover:-translate-y-1 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center mb-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-orange-400"></i></div>
+        <h4 class="font-bold text-white text-sm mb-2">Escalate Threats</h4>
+        <p class="text-gray-400 text-xs">Severity-based escalation to Tier 2/3 analysts, IR teams, and management for critical incidents.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border border-green-500/20 hover:-translate-y-1 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center mb-3"><i data-lucide="shield" class="w-5 h-5 text-green-400"></i></div>
+        <h4 class="font-bold text-white text-sm mb-2">Coordinate Response</h4>
+        <p class="text-gray-400 text-xs">Trigger SOAR playbooks, coordinate with IT, legal, and management during active incident response.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOAR Section -->
+  <div class="reveal">
+    <div class="section-badge mb-4"><i data-lucide="zap" class="w-3 h-3"></i> SOAR</div>
+    <h2 class="text-2xl font-black text-white mb-2">Security Orchestration Automation & <span class="gradient-text">Response</span></h2>
+    <p class="text-gray-400 mb-8">SOAR automates repetitive response actions, reducing Mean Time to Respond (MTTR) from hours to seconds.</p>
+    <div class="glass-card rounded-2xl p-8 border border-orange-500/15">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="git-branch" class="w-5 h-5 text-orange-400"></i>Example: Failed Login > 50 Times</h3>
+        <button onclick="runSOAR()" class="btn-primary py-2 px-4 text-sm"><i data-lucide="play" class="w-4 h-4"></i>Run Playbook</button>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="space-y-3" id="soarSteps"></div>
+        <div class="glass-panel rounded-xl p-5 border border-orange-500/20">
+          <h4 class="font-bold text-white mb-3 text-sm">Playbook Execution Log</h4>
+          <div class="font-mono text-xs space-y-1 bg-gray-950 rounded-lg p-4 min-h-32" id="soarLog">
+            <div class="text-gray-500"># SOAR Playbook: BruteForce-Response v1.3</div>
+            <div class="text-gray-500"># Click "Run Playbook" to execute</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="py-10 px-6 border-t border-white/05 text-center text-gray-500 text-sm">ERP Security Architecture Portal</footer>
+
+<script src="nav.js"></script><script src="main.js"></script>
+<script>
+injectNav('soc-siem.html');
+
+const logSrcItems = [
+  {layer:'Presentation Layer', icon:'monitor', color:'blue', logs:'Login events, session tokens, MFA failures'},
+  {layer:'Web Layer', icon:'globe', color:'cyan', logs:'WAF logs, HTTP errors, DDoS alerts'},
+  {layer:'Application Layer', icon:'code', color:'red', logs:'Business logic errors, API calls, approval events'},
+  {layer:'Database Layer', icon:'database', color:'orange', logs:'Query logs, bulk exports, schema changes'},
+  {layer:'OS Layer', icon:'terminal', color:'purple', logs:'Process creation, file access, privilege escalation'},
+  {layer:'Network Layer', icon:'network', color:'teal', logs:'Firewall rules, IDS alerts, traffic anomalies'},
+];
+document.getElementById('logSources').innerHTML = logSrcItems.map(s=>`
+  <div class="flex items-center gap-3 p-3 rounded-xl glass-card border border-white/05 hover:border-white/15 transition-all">
+    <i data-lucide="${s.icon}" class="w-4 h-4 text-${s.color}-400 flex-shrink-0"></i>
+    <div class="flex-1">
+      <div class="text-white text-sm font-medium">${s.layer}</div>
+      <div class="text-gray-500 text-xs">${s.logs}</div>
+    </div>
+    <i data-lucide="arrow-right" class="w-4 h-4 text-gray-600"></i>
+    <span class="info-tag tag-cyan text-xs">SIEM</span>
+  </div>`).join('');
+
+const soarStepData = [
+  {step:1, label:'Trigger: 50+ failed logins', icon:'alert-triangle', color:'red', active:false},
+  {step:2, label:'SIEM creates critical alert', icon:'bell', color:'orange', active:false},
+  {step:3, label:'SOAR playbook auto-triggered', icon:'zap', color:'yellow', active:false},
+  {step:4, label:'Account automatically disabled', icon:'user-x', color:'red', active:false},
+  {step:5, label:'ITSM ticket created (ServiceNow)', icon:'ticket', color:'blue', active:false},
+  {step:6, label:'SOC analyst notified via Slack', icon:'message-square', color:'purple', active:false},
+  {step:7, label:'Source IP blocked in WAF/Firewall', icon:'shield-x', color:'orange', active:false},
+];
+
+function renderSOAR(activeIdx=-1) {
+  document.getElementById('soarSteps').innerHTML = soarStepData.map((s,i)=>`
+    <div class="soar-step ${i<=activeIdx?'active':''}" id="soar-${i}">
+      <div class="w-8 h-8 rounded-lg bg-${s.color}-500/20 border border-${s.color}-500/40 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="${s.icon}" class="w-4 h-4 text-${s.color}-400"></i>
+      </div>
+      <span class="text-sm ${i<=activeIdx?'text-white':'text-gray-400'}">${s.label}</span>
+      ${i<=activeIdx?'<i data-lucide="check-circle" class="w-4 h-4 text-green-400 ml-auto flex-shrink-0"></i>':''}
+    </div>`).join('');
+  lucide.createIcons();
+}
+renderSOAR();
+
+function runSOAR() {
+  const log = document.getElementById('soarLog');
+  log.innerHTML = '<div class="text-gray-500"># Initiating SOAR Playbook: BruteForce-Response...</div>';
+  const msgs = [
+    [0,'⚡ Trigger fired: 52 failed logins in 3 minutes from 185.220.101.45','yellow-400'],
+    [1,'🔍 SIEM correlation rule: BRUTE_FORCE_001 matched','orange-400'],
+    [2,'🤖 SOAR playbook activated: BruteForce-Response v1.3','cyan-400'],
+    [3,'🚫 User account john.doe@corp.com disabled in Active Directory','red-400'],
+    [4,'🎫 ServiceNow ticket #INC0047821 created (Priority: P1)','blue-400'],
+    [5,'📱 Slack alert sent to #soc-alerts channel','purple-400'],
+    [6,'🛡 WAF rule deployed: BLOCK 185.220.101.45 for 86400s','green-400'],
+  ];
+  msgs.forEach(([idx, msg, color], i) => {
+    setTimeout(()=>{
+      const t = new Date().toLocaleTimeString();
+      log.innerHTML += `<div class="text-${color}">[${t}] ${msg}</div>`;
+      log.scrollTop = log.scrollHeight;
+      renderSOAR(idx);
+    }, i*800);
+  });
+  setTimeout(()=>{ log.innerHTML += `<div class="text-green-400 mt-2">✅ Playbook complete. MTTR: 4.2 seconds.</div>`; }, msgs.length*800+200);
+}
+</script>
+</body>
+</html>

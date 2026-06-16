@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>IAM & RBAC | ERP Security Portal</title>
+  <meta name="description" content="Identity and Access Management — RBAC, SSO, MFA, and least privilege principles for ERP systems."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="section-badge"><i data-lucide="users" class="w-3 h-3"></i> Identity & Access</div>
+  <h1 class="text-4xl md:text-5xl font-black mb-4">IAM & <span class="gradient-text">RBAC</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto">Identity and Access Management — controlling who can access what in ERP systems.</p>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+
+  <!-- IAM Components -->
+  <div class="grid md:grid-cols-3 gap-6 mb-16">
+    <div class="glass-card rounded-2xl p-6 border border-purple-500/20 reveal">
+      <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center mb-4"><i data-lucide="key" class="w-6 h-6 text-purple-400"></i></div>
+      <h3 class="font-bold text-white text-lg mb-2">Authentication</h3>
+      <p class="text-gray-400 text-sm mb-4">Verifying who the user is before granting any access to ERP systems.</p>
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-purple-400 rounded-full"></span><span class="text-gray-300">MFA (TOTP, Push, Biometric)</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-purple-400 rounded-full"></span><span class="text-gray-300">SSO (SAML 2.0, OAuth2, OIDC)</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-purple-400 rounded-full"></span><span class="text-gray-300">Password policies & complexity</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-purple-400 rounded-full"></span><span class="text-gray-300">Certificate-based auth (PKI)</span></div>
+      </div>
+    </div>
+    <div class="glass-card rounded-2xl p-6 border border-cyan-500/20 reveal">
+      <div class="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6 text-cyan-400"></i></div>
+      <h3 class="font-bold text-white text-lg mb-2">Authorization</h3>
+      <p class="text-gray-400 text-sm mb-4">Defining what authenticated users are permitted to do within ERP.</p>
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-cyan-400 rounded-full"></span><span class="text-gray-300">Role-Based Access Control (RBAC)</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-cyan-400 rounded-full"></span><span class="text-gray-300">Attribute-Based Access (ABAC)</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-cyan-400 rounded-full"></span><span class="text-gray-300">Least privilege principle</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-cyan-400 rounded-full"></span><span class="text-gray-300">Segregation of Duties (SoD)</span></div>
+      </div>
+    </div>
+    <div class="glass-card rounded-2xl p-6 border border-blue-500/20 reveal">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mb-4"><i data-lucide="refresh-cw" class="w-6 h-6 text-blue-400"></i></div>
+      <h3 class="font-bold text-white text-lg mb-2">Identity Lifecycle</h3>
+      <p class="text-gray-400 text-sm mb-4">Managing the full lifecycle of user identities from hire to termination.</p>
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-blue-400 rounded-full"></span><span class="text-gray-300">Automated provisioning / deprovisioning</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-blue-400 rounded-full"></span><span class="text-gray-300">Access certification (quarterly reviews)</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-blue-400 rounded-full"></span><span class="text-gray-300">Orphaned account detection</span></div>
+        <div class="flex items-center gap-2 text-sm"><span class="w-2 h-2 bg-blue-400 rounded-full"></span><span class="text-gray-300">Privileged account management</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive RBAC Diagram -->
+  <div class="mb-16 reveal">
+    <h2 class="text-2xl font-bold text-white mb-2 text-center">Interactive RBAC <span class="gradient-text">Diagram</span></h2>
+    <p class="text-gray-400 text-center mb-8 text-sm">Click a role to see its permissions</p>
+    <div class="glass-card rounded-2xl p-8 border border-white/08">
+      <div class="flex flex-col items-center gap-6">
+        <!-- Role buttons -->
+        <div class="flex flex-wrap justify-center gap-3" id="rbacRoles">
+          <button onclick="showRole('admin')" class="rbac-node border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20" id="role-admin">👑 Admin</button>
+          <button onclick="showRole('manager')" class="rbac-node border-blue-500/40 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20" id="role-manager">📊 Manager</button>
+          <button onclick="showRole('hr')" class="rbac-node border-purple-500/40 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20" id="role-hr">👥 HR</button>
+          <button onclick="showRole('finance')" class="rbac-node border-green-500/40 bg-green-500/10 text-green-400 hover:bg-green-500/20" id="role-finance">💰 Finance</button>
+          <button onclick="showRole('employee')" class="rbac-node border-gray-500/40 bg-gray-500/10 text-gray-400 hover:bg-gray-500/20" id="role-employee">🙍 Employee</button>
+        </div>
+        <!-- Permissions display -->
+        <div id="rbacPermissions" class="w-full max-w-3xl">
+          <div class="text-center text-gray-500 text-sm py-8 border border-dashed border-white/10 rounded-xl">Select a role above to view permissions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IAM Tools -->
+  <div class="reveal">
+    <h2 class="text-2xl font-bold text-white mb-8 text-center">IAM <span class="gradient-text">Tools & Platforms</span></h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-xl p-5 border border-white/08 hover:border-cyan-500/40 transition-all text-center hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mx-auto mb-3 text-white font-black">Ok</div>
+        <div class="font-bold text-white mb-1">Okta</div>
+        <div class="text-gray-400 text-xs">Cloud IAM, SSO, MFA, Lifecycle Mgmt</div>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/08 hover:border-blue-500/40 transition-all text-center hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center mx-auto mb-3 text-white font-black">ME</div>
+        <div class="font-bold text-white mb-1">Microsoft Entra ID</div>
+        <div class="text-gray-400 text-xs">Azure AD, Conditional Access, PIM</div>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/08 hover:border-purple-500/40 transition-all text-center hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center mx-auto mb-3 text-white font-black">CA</div>
+        <div class="font-bold text-white mb-1">CyberArk</div>
+        <div class="text-gray-400 text-xs">Privileged Access Mgmt, Vault, PAM</div>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/08 hover:border-green-500/40 transition-all text-center hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center mx-auto mb-3 text-white font-black">SG</div>
+        <div class="font-bold text-white mb-1">SAP GRC</div>
+        <div class="text-gray-400 text-xs">SoD, Access Control, Audit</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="py-10 px-6 border-t border-white/05 text-center text-gray-500 text-sm">ERP Security Architecture Portal</footer>
+
+<script src="nav.js"></script><script src="main.js"></script>
+<script>
+injectNav('iam.html');
+const ROLES = {
+  admin: {
+    label:'System Administrator', color:'red', icon:'👑',
+    perms:[
+      {module:'User Management',access:'Full CRUD',level:'red'},
+      {module:'Financial Reports',access:'Read/Export',level:'green'},
+      {module:'System Config',access:'Full Access',level:'red'},
+      {module:'Audit Logs',access:'Read All',level:'green'},
+      {module:'Payroll',access:'View Only',level:'yellow'},
+      {module:'Vendor Payments',access:'Restricted',level:'yellow'}
+    ]
+  },
+  manager: {
+    label:'Business Manager', color:'blue', icon:'📊',
+    perms:[
+      {module:'User Management',access:'No Access',level:'gray'},
+      {module:'Financial Reports',access:'Read/Approve',level:'green'},
+      {module:'System Config',access:'No Access',level:'gray'},
+      {module:'Audit Logs',access:'Own Dept',level:'yellow'},
+      {module:'Payroll',access:'Approve Only',level:'yellow'},
+      {module:'Vendor Payments',access:'Approve ≤$50k',level:'yellow'}
+    ]
+  },
+  hr: {
+    label:'HR Specialist', color:'purple', icon:'👥',
+    perms:[
+      {module:'User Management',access:'Create/Modify',level:'yellow'},
+      {module:'Financial Reports',access:'No Access',level:'gray'},
+      {module:'System Config',access:'No Access',level:'gray'},
+      {module:'Audit Logs',access:'HR Events',level:'yellow'},
+      {module:'Payroll',access:'View Employee',level:'yellow'},
+      {module:'Vendor Payments',access:'No Access',level:'gray'}
+    ]
+  },
+  finance: {
+    label:'Finance Analyst', color:'green', icon:'💰',
+    perms:[
+      {module:'User Management',access:'No Access',level:'gray'},
+      {module:'Financial Reports',access:'Full Read',level:'green'},
+      {module:'System Config',access:'No Access',level:'gray'},
+      {module:'Audit Logs',access:'Finance Events',level:'yellow'},
+      {module:'Payroll',access:'View Reports',level:'yellow'},
+      {module:'Vendor Payments',access:'Create/Submit',level:'yellow'}
+    ]
+  },
+  employee: {
+    label:'Standard Employee', color:'gray', icon:'🙍',
+    perms:[
+      {module:'User Management',access:'Self Only',level:'gray'},
+      {module:'Financial Reports',access:'No Access',level:'gray'},
+      {module:'System Config',access:'No Access',level:'gray'},
+      {module:'Audit Logs',access:'No Access',level:'gray'},
+      {module:'Payroll',access:'Own Payslip',level:'green'},
+      {module:'Vendor Payments',access:'No Access',level:'gray'}
+    ]
+  }
+};
+const levelClass = {red:'tag-red',green:'tag-green',yellow:'tag-yellow',gray:'bg-gray-800 text-gray-400 border border-gray-600/30'};
+
+function showRole(key) {
+  const r = ROLES[key];
+  document.querySelectorAll('#rbacRoles button').forEach(b=>b.style.transform='');
+  document.getElementById('role-'+key).style.transform='scale(1.08)';
+  document.getElementById('rbacPermissions').innerHTML = `
+    <div class="glass-panel rounded-xl p-6 border border-white/10 animate-fade-in-up">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="text-3xl">${r.icon}</span>
+        <div>
+          <div class="font-bold text-white text-lg">${r.label}</div>
+          <div class="text-gray-400 text-sm">Access Matrix</div>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="cyber-table">
+          <thead><tr><th>Module</th><th>Access Level</th><th>Status</th></tr></thead>
+          <tbody>${r.perms.map(p=>`
+            <tr>
+              <td class="text-white font-medium">${p.module}</td>
+              <td><span class="info-tag ${levelClass[p.level]} text-xs">${p.access}</span></td>
+              <td>${p.level==='gray'?'<i data-lucide="x-circle" class="w-4 h-4 text-gray-600"></i>':p.level==='red'?'<i data-lucide="check-circle" class="w-4 h-4 text-red-400"></i>':'<i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>'}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  lucide.createIcons();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Security Architecture Portal | Enterprise Cybersecurity</title>
+  <meta name="description" content="Enterprise-grade ERP Security Architecture Portal covering IAM, WAF, SIEM, SOC, SOAR, RBAC, Database Security, and Security Operations." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: {
+            cyber: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd',
+              300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9',
+              600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-950 text-white font-inter overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="glass-nav px-6 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
+            <i data-lucide="shield" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="text-white font-bold text-lg tracking-tight">ERP<span class="text-cyan-400">Sec</span></span>
+            <div class="text-xs text-gray-400 font-mono">Security Architecture Portal</div>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center gap-1">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="erp-intro.html" class="nav-link">ERP Overview</a>
+          <a href="architecture.html" class="nav-link">Architecture</a>
+          <a href="iam.html" class="nav-link">IAM</a>
+          <a href="waf.html" class="nav-link">WAF</a>
+          <a href="traffic.html" class="nav-link">Traffic</a>
+          <a href="soc-siem.html" class="nav-link">SOC/SIEM</a>
+          <a href="splunk.html" class="nav-link">Splunk</a>
+          <a href="matrix.html" class="nav-link">Matrix</a>
+          <a href="scenarios.html" class="nav-link">Scenarios</a>
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+        </div>
+        <button id="mobile-menu-btn" class="lg:hidden text-gray-400 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden glass-nav border-t border-white/10">
+      <div class="px-6 py-4 flex flex-col gap-2">
+        <a href="index.html" class="nav-link-mobile">Home</a>
+        <a href="erp-intro.html" class="nav-link-mobile">ERP Overview</a>
+        <a href="architecture.html" class="nav-link-mobile">Architecture</a>
+        <a href="iam.html" class="nav-link-mobile">IAM</a>
+        <a href="waf.html" class="nav-link-mobile">WAF</a>
+        <a href="traffic.html" class="nav-link-mobile">Traffic</a>
+        <a href="soc-siem.html" class="nav-link-mobile">SOC/SIEM/SOAR</a>
+        <a href="splunk.html" class="nav-link-mobile">Splunk</a>
+        <a href="matrix.html" class="nav-link-mobile">Responsibility Matrix</a>
+        <a href="scenarios.html" class="nav-link-mobile">Attack Scenarios</a>
+        <a href="dashboard.html" class="nav-link-mobile">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Cyber Grid Background -->
+    <canvas id="cyberCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- Gradient Overlays -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gray-950/30 to-gray-950"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-gray-950 to-transparent"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center pt-20">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-cyan-500/30 text-cyan-400 text-sm font-mono mb-8 animate-pulse-slow">
+        <span class="w-2 h-2 bg-cyan-400 rounded-full animate-ping-slow"></span>
+        Enterprise Security Intelligence Platform
+      </div>
+
+      <!-- Hero Title -->
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-6">
+        <span class="text-white">Enterprise Resource Planning</span>
+        <br />
+        <span class="gradient-text">Security Architecture</span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+        A complete security architecture covering ERP layers, IAM, WAF, SIEM, SOC, SOAR, RBAC, Database Security, Application Security, and Security Operations — designed for enterprise resilience.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <a href="architecture.html" class="btn-primary group">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+          Explore Architecture
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+        <a href="erp-intro.html" class="btn-secondary">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+          Security Layers
+        </a>
+        <a href="dashboard.html" class="btn-ghost">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          Interactive Dashboard
+        </a>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-2xl p-4 border border-white/10 hover:border-cyan-500/50 transition-all duration-300">
+          <div class="text-3xl font-black text-cyan-400 mb-1">8+</div>
+          <div class="text-sm text-gray-400">Security Layers</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border border-white/10 hover:border-purple-500/50 transition-all duration-300">
+          <div class="text-3xl font-black text-purple-400 mb-1">50+</div>
+          <div class="text-sm text-gray-400">Security Controls</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border border-white/10 hover:border-blue-500/50 transition-all duration-300">
+          <div class="text-3xl font-black text-blue-400 mb-1">20+</div>
+          <div class="text-sm text-gray-400">Enterprise Tools</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border border-white/10 hover:border-green-500/50 transition-all duration-300">
+          <div class="text-3xl font-black text-green-400 mb-1">3</div>
+          <div class="text-sm text-gray-400">Attack Scenarios</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 animate-bounce">
+      <span class="text-xs">Scroll to explore</span>
+      <i data-lucide="chevron-down" class="w-5 h-5"></i>
+    </div>
+  </section>
+
+  <!-- Quick Nav Cards -->
+  <section class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Security Architecture <span class="gradient-text">Modules</span></h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Explore each domain of the ERP security architecture — from identity management to threat response automation.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Module Cards -->
+        <a href="erp-intro.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-blue-500/20 to-blue-600/10 border-blue-500/30">
+            <i data-lucide="database" class="w-6 h-6 text-blue-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">ERP Overview</h3>
+          <p class="text-sm text-gray-400">What is ERP? Platforms, benefits, and integration points for enterprise security.</p>
+          <div class="mt-4 flex items-center gap-2 text-blue-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="architecture.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 border-cyan-500/30">
+            <i data-lucide="layers" class="w-6 h-6 text-cyan-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Security Architecture</h3>
+          <p class="text-sm text-gray-400">Interactive 8-layer security diagram with clickable controls and threat analysis.</p>
+          <div class="mt-4 flex items-center gap-2 text-cyan-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="iam.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-purple-500/20 to-purple-600/10 border-purple-500/30">
+            <i data-lucide="users" class="w-6 h-6 text-purple-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">IAM & RBAC</h3>
+          <p class="text-sm text-gray-400">Identity lifecycle, role-based access control, SSO, MFA, and least privilege.</p>
+          <div class="mt-4 flex items-center gap-2 text-purple-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="waf.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-orange-500/20 to-orange-600/10 border-orange-500/30">
+            <i data-lucide="shield-check" class="w-6 h-6 text-orange-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">WAF Protection</h3>
+          <p class="text-sm text-gray-400">Web Application Firewall — blocking SQL injection, XSS, DDoS, and CSRF attacks.</p>
+          <div class="mt-4 flex items-center gap-2 text-orange-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="soc-siem.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-red-500/20 to-red-600/10 border-red-500/30">
+            <i data-lucide="activity" class="w-6 h-6 text-red-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-red-400 transition-colors">SOC / SIEM / SOAR</h3>
+          <p class="text-sm text-gray-400">Security operations, event management, and automated incident response workflows.</p>
+          <div class="mt-4 flex items-center gap-2 text-red-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="splunk.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-green-500/20 to-green-600/10 border-green-500/30">
+            <i data-lucide="search" class="w-6 h-6 text-green-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-green-400 transition-colors">Splunk Monitoring</h3>
+          <p class="text-sm text-gray-400">Forwarder architecture, indexers, search heads, and ERP log ingestion pipelines.</p>
+          <div class="mt-4 flex items-center gap-2 text-green-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="matrix.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-teal-500/20 to-teal-600/10 border-teal-500/30">
+            <i data-lucide="table" class="w-6 h-6 text-teal-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-teal-400 transition-colors">Responsibility Matrix</h3>
+          <p class="text-sm text-gray-400">Who does what — Developer, ERP User, and Security Professional responsibilities.</p>
+          <div class="mt-4 flex items-center gap-2 text-teal-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="scenarios.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-pink-500/20 to-pink-600/10 border-pink-500/30">
+            <i data-lucide="alert-triangle" class="w-6 h-6 text-pink-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-pink-400 transition-colors">Attack Scenarios</h3>
+          <p class="text-sm text-gray-400">Real-life attack simulations: SQL injection, payment fraud, data exfiltration.</p>
+          <div class="mt-4 flex items-center gap-2 text-pink-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+        <a href="dashboard.html" class="module-card group">
+          <div class="module-icon bg-gradient-to-br from-indigo-500/20 to-indigo-600/10 border-indigo-500/30">
+            <i data-lucide="bar-chart-3" class="w-6 h-6 text-indigo-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Executive Dashboard</h3>
+          <p class="text-sm text-gray-400">Live security score, threat metrics, failed logins, WAF events, and SIEM alerts.</p>
+          <div class="mt-4 flex items-center gap-2 text-indigo-400 text-sm font-medium">
+            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Threat Ticker -->
+  <div class="py-4 bg-gray-900/50 border-y border-white/5 overflow-hidden">
+    <div class="ticker-wrapper">
+      <div class="ticker-content text-sm font-mono text-gray-500" id="ticker">
+        <span class="text-red-400">⚠ ALERT:</span> SQL Injection detected on /api/finance &nbsp;|&nbsp;
+        <span class="text-yellow-400">⚡ WAF:</span> 1,247 requests blocked in last hour &nbsp;|&nbsp;
+        <span class="text-green-400">✓ SIEM:</span> All systems nominal &nbsp;|&nbsp;
+        <span class="text-cyan-400">🔐 IAM:</span> 3 suspicious login attempts flagged &nbsp;|&nbsp;
+        <span class="text-purple-400">🛡 SOC:</span> Threat hunting operation active &nbsp;|&nbsp;
+        <span class="text-blue-400">📊 SOAR:</span> Auto-remediated 12 incidents today &nbsp;|&nbsp;
+        <span class="text-red-400">⚠ ALERT:</span> SQL Injection detected on /api/finance &nbsp;|&nbsp;
+        <span class="text-yellow-400">⚡ WAF:</span> 1,247 requests blocked in last hour &nbsp;|&nbsp;
+        <span class="text-green-400">✓ SIEM:</span> All systems nominal
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
+          <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="text-white font-bold">ERP<span class="text-cyan-400">Sec</span> Architecture Portal</span>
+      </div>
+      <p class="text-gray-500 text-sm">Enterprise-Grade ERP Security Architecture Platform | Built for CISOs, Security Architects & SOC Analysts</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Init Lucide icons
+    lucide.createIcons();
+    // Mobile menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

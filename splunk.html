@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Splunk Monitoring | ERP Security Portal</title>
+  <meta name="description" content="Splunk architecture for ERP security monitoring — forwarders, indexers, and search heads."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="section-badge"><i data-lucide="search" class="w-3 h-3"></i> Splunk Monitoring</div>
+  <h1 class="text-4xl md:text-5xl font-black mb-4">Splunk <span class="gradient-text">Architecture</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto">How Splunk ingests, indexes, and analyzes ERP log data to power SOC operations.</p>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+
+  <!-- Architecture Diagram -->
+  <div class="glass-card rounded-2xl p-8 border border-orange-500/20 mb-12 reveal">
+    <h2 class="text-xl font-bold text-white mb-8 text-center">Splunk Data Pipeline</h2>
+    <div class="flex flex-col items-center gap-4">
+      <!-- ERP -->
+      <div class="glass-card rounded-xl px-8 py-4 border border-blue-500/30 text-center w-72">
+        <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="layers" class="w-5 h-5 text-blue-400"></i><span class="font-bold text-white">ERP System</span></div>
+        <div class="text-gray-400 text-xs">All 8 security layers generating logs</div>
+      </div>
+      <div class="layer-connector w-1 h-8"></div>
+      <!-- Universal Forwarder -->
+      <div class="glass-card rounded-xl px-8 py-4 border border-cyan-500/30 text-center w-80">
+        <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="send" class="w-5 h-5 text-cyan-400"></i><span class="font-bold text-white">Universal Forwarder</span></div>
+        <div class="text-gray-400 text-xs">Lightweight agent on ERP servers — forwards raw logs</div>
+      </div>
+      <div class="layer-connector w-1 h-8"></div>
+      <!-- Heavy Forwarder / Indexer -->
+      <div class="flex flex-col md:flex-row gap-4 items-center">
+        <div class="glass-card rounded-xl px-6 py-4 border border-purple-500/30 text-center w-60">
+          <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="filter" class="w-4 h-4 text-purple-400"></i><span class="font-bold text-white text-sm">Heavy Forwarder</span></div>
+          <div class="text-gray-400 text-xs">Parse, filter, route logs</div>
+        </div>
+        <div class="glass-card rounded-xl px-6 py-4 border border-orange-500/30 text-center w-60">
+          <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="database" class="w-4 h-4 text-orange-400"></i><span class="font-bold text-white text-sm">Splunk Indexer</span></div>
+          <div class="text-gray-400 text-xs">Parse, index, store events</div>
+        </div>
+      </div>
+      <div class="layer-connector w-1 h-8"></div>
+      <!-- Search Head -->
+      <div class="glass-card rounded-xl px-8 py-4 border border-green-500/30 text-center w-80 animate-pulse-glow">
+        <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="search" class="w-5 h-5 text-green-400"></i><span class="font-bold text-white">Search Head</span></div>
+        <div class="text-gray-400 text-xs">SPL queries, dashboards, alerts, correlation rules</div>
+      </div>
+      <div class="layer-connector w-1 h-8"></div>
+      <!-- SOC / SOAR -->
+      <div class="flex flex-col md:flex-row gap-4 items-center">
+        <div class="glass-card rounded-xl px-6 py-4 border border-red-500/30 text-center w-60">
+          <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="eye" class="w-4 h-4 text-red-400"></i><span class="font-bold text-white text-sm">SOC Analyst</span></div>
+          <div class="text-gray-400 text-xs">Investigate & escalate</div>
+        </div>
+        <div class="glass-card rounded-xl px-6 py-4 border border-yellow-500/30 text-center w-60">
+          <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="zap" class="w-4 h-4 text-yellow-400"></i><span class="font-bold text-white text-sm">SOAR Playbook</span></div>
+          <div class="text-gray-400 text-xs">Auto-remediate threats</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expandable Component Cards -->
+  <div class="mb-12 reveal">
+    <h2 class="text-2xl font-bold text-white mb-6">Splunk Components <span class="gradient-text">Deep Dive</span></h2>
+    <div class="space-y-3" id="splunkComponents"></div>
+  </div>
+
+  <!-- SPL Query Examples -->
+  <div class="glass-card rounded-2xl p-8 border border-white/08 reveal">
+    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+      <i data-lucide="terminal" class="w-5 h-5 text-orange-400"></i>Sample SPL Queries for ERP Security
+    </h2>
+    <div class="space-y-4" id="splQueries"></div>
+  </div>
+
+</main>
+
+<footer class="py-10 px-6 border-t border-white/05 text-center text-gray-500 text-sm">ERP Security Architecture Portal</footer>
+
+<script src="nav.js"></script><script src="main.js"></script>
+<script>
+injectNav('splunk.html');
+
+const components = [
+  {
+    title:'Universal Forwarder', icon:'send', color:'cyan',
+    desc:'Lightweight agent installed on every ERP server. Forwards raw log data to Splunk Indexers with minimal performance impact.',
+    details:['CPU: <1% overhead on ERP servers','Supports Windows, Linux, Solaris','Forwards: Windows Event Logs, syslog, file-based logs','Compression: Reduces bandwidth by ~50%','Port: TCP 9997 (default)']
+  },
+  {
+    title:'Heavy Forwarder', icon:'filter', color:'purple',
+    desc:'A full Splunk instance used as an intermediary for parsing, routing, and filtering log data before indexing.',
+    details:['Can parse and transform events before forwarding','Routes data to different indexers by source type','Used for high-volume ERP log preprocessing','Adds metadata: host, source, sourcetype','Supports load balancing across indexer clusters']
+  },
+  {
+    title:'Syslog Integration', icon:'terminal', color:'teal',
+    desc:'Network devices and OS components send logs via Syslog (UDP/TCP port 514) to Splunk for centralized collection.',
+    details:['RFC 5424 / RFC 3164 syslog format support','Network: Cisco, Palo Alto, Fortinet logs','OS: Linux auditd, Windows Event Forwarding','Syslog-ng / rsyslog as collection intermediaries','TLS encryption for secure log transmission']
+  },
+  {
+    title:'HEC (HTTP Event Collector)', icon:'globe', color:'blue',
+    desc:'REST API endpoint that allows ERP applications and cloud services to send events directly to Splunk over HTTPS.',
+    details:['JSON-formatted events via POST requests','Authentication: HEC token-based auth','Used for: SAP RFC calls, Oracle API logs','Supports batch event submission','Real-time indexing with < 1 second latency']
+  },
+  {
+    title:'Technology Add-ons (TAs)', icon:'package', color:'orange',
+    desc:'Pre-built parsers and field extractions that normalize ERP vendor log formats into Splunk Common Information Model (CIM).',
+    details:['Splunk Add-on for SAP (ABAP/RFC logs)','TA for Microsoft Active Directory','TA for Oracle Database audit logs','TA for Palo Alto Networks firewall','CIM normalization for cross-source correlation']
+  }
+];
+
+document.getElementById('splunkComponents').innerHTML = components.map((c,i)=>`
+  <div class="expandable-card glass-card border border-white/08">
+    <div class="expandable-header">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-${c.color}-500/10 border border-${c.color}-500/30 flex items-center justify-center">
+          <i data-lucide="${c.icon}" class="w-5 h-5 text-${c.color}-400"></i>
+        </div>
+        <div>
+          <div class="font-bold text-white">${c.title}</div>
+          <div class="text-gray-400 text-xs">${c.desc.substring(0,70)}...</div>
+        </div>
+      </div>
+      <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 expand-icon transition-transform flex-shrink-0"></i>
+    </div>
+    <div class="expandable-content">
+      <p class="text-gray-300 text-sm mb-4">${c.desc}</p>
+      <div class="space-y-1">
+        ${c.details.map(d=>`<div class="flex items-center gap-2 text-sm text-gray-400"><span class="text-${c.color}-400 font-mono">▸</span>${d}</div>`).join('')}
+      </div>
+    </div>
+  </div>`).join('');
+lucide.createIcons();
+
+const queries = [
+  {title:'Detect Brute Force Login', color:'red',
+   spl:`index=erp_auth sourcetype=sap_login action=failure
+| stats count by user, src_ip
+| where count > 20
+| sort -count`},
+  {title:'Bulk Data Export Detection', color:'orange',
+   spl:`index=erp_db sourcetype=oracle_audit
+| where query_rows > 10000
+| stats sum(query_rows) as total_rows by user, table_name
+| sort -total_rows`},
+  {title:'Privilege Escalation Alert', color:'purple',
+   spl:`index=erp_app sourcetype=sap_rbac
+| where action="role_assignment" AND role IN ("SAP_ALL","SUPER_USER")
+| table _time, user, role, assigned_by, src_ip`},
+  {title:'WAF Attack Summary', color:'cyan',
+   spl:`index=waf sourcetype=cloudflare_waf action=block
+| stats count by attack_type, country
+| sort -count | head 20`},
+];
+
+document.getElementById('splQueries').innerHTML = queries.map(q=>`
+  <div class="glass-card rounded-xl border border-${q.color}-500/20 overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3 bg-${q.color}-500/05 border-b border-${q.color}-500/15">
+      <i data-lucide="search" class="w-4 h-4 text-${q.color}-400"></i>
+      <span class="font-semibold text-white text-sm">${q.title}</span>
+      <span class="ml-auto info-tag tag-green text-xs cursor-pointer" onclick="copySPL(this,'${q.spl.replace(/'/g,'&#39;')}')">Copy SPL</span>
+    </div>
+    <pre class="p-4 text-xs font-mono text-green-300 overflow-x-auto bg-gray-950/50">${q.spl}</pre>
+  </div>`).join('');
+lucide.createIcons();
+function copySPL(el,txt){ navigator.clipboard?.writeText(txt); el.textContent='Copied!'; setTimeout(()=>el.textContent='Copy SPL',2000); }
+</script>
+</body>
+</html>

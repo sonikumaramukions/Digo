@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Attack Scenarios | ERP Security Portal</title>
+  <meta name="description" content="Real-life ERP cyber attack scenarios — SQL injection, unauthorized payments, and data exfiltration."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="section-badge"><i data-lucide="alert-triangle" class="w-3 h-3"></i> Threat Simulation</div>
+  <h1 class="text-4xl md:text-5xl font-black mb-4">Real-Life Attack <span class="gradient-text">Scenarios</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto">Simulated ERP attack playbooks — understanding how attacks unfold and how teams respond.</p>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 pb-24">
+
+  <!-- Scenario 1: SQL Injection -->
+  <div class="scenario-card border border-red-500/20 mb-8 reveal" id="scenario1">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
+        <i data-lucide="code-2" class="w-7 h-7 text-red-400"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-3"><h2 class="text-xl font-black text-white">Scenario 1: SQL Injection Attack</h2><span class="critical-badge">CRITICAL</span></div>
+        <p class="text-gray-400 text-sm">Attacker attempts to extract financial data from ERP database via web form injection</p>
+      </div>
+    </div>
+
+    <!-- Attack Flow -->
+    <div class="grid lg:grid-cols-2 gap-8 mb-6">
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider text-red-400">Attack Timeline</h3>
+        <div class="space-y-3">
+          <div class="timeline-item">
+            <div class="timeline-dot bg-red-500/20 border border-red-500/40 text-red-400">1</div>
+            <div class="glass-card rounded-lg p-3 border border-red-500/15">
+              <div class="font-semibold text-white text-sm">Attacker identifies ERP login page</div>
+              <div class="text-gray-400 text-xs font-mono mt-1">Scanning: /sap/bc/gui/sap/its/webgui</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot bg-orange-500/20 border border-orange-500/40 text-orange-400">2</div>
+            <div class="glass-card rounded-lg p-3 border border-orange-500/15">
+              <div class="font-semibold text-white text-sm">Injects malicious payload</div>
+              <div class="text-red-300 text-xs font-mono mt-1">' OR 1=1 UNION SELECT * FROM BKPF --</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot bg-yellow-500/20 border border-yellow-500/40 text-yellow-400">3</div>
+            <div class="glass-card rounded-lg p-3 border border-yellow-500/15">
+              <div class="font-semibold text-white text-sm">WAF detects SQL pattern</div>
+              <div class="text-gray-400 text-xs font-mono mt-1">Rule: OWASP-SQLi-Generic MATCHED</div>
+            </div>
+          </div>
+          <div class="timeline-item" style="padding-bottom:0">
+            <div class="timeline-dot bg-green-500/20 border border-green-500/40 text-green-400">4</div>
+            <div class="glass-card rounded-lg p-3 border border-green-500/15">
+              <div class="font-semibold text-green-400 text-sm">✅ Request BLOCKED — ERP Protected</div>
+              <div class="text-gray-400 text-xs mt-1">SIEM alert created | SOC notified | IP blocked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attack Sim Visual -->
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider text-green-400">Defensive Response</h3>
+        <div class="flex flex-col items-center gap-3">
+          <div class="attack-node bg-red-500/10 border-red-500/40 text-red-400 w-56 text-center">
+            <i data-lucide="skull" class="w-5 h-5 mx-auto mb-1"></i>Attacker<br/><span class="text-xs">185.220.101.45</span>
+          </div>
+          <div class="text-red-400 font-mono text-xs animate-bounce">↓ SQL Injection Payload</div>
+          <div class="attack-node bg-orange-500/10 border-orange-500/50 text-orange-400 w-56 text-center animate-pulse-glow">
+            <i data-lucide="shield-check" class="w-5 h-5 mx-auto mb-1"></i>WAF (Cloudflare)<br/><span class="text-xs">Inspecting payload...</span>
+          </div>
+          <div class="text-green-400 font-mono text-xs font-bold">🚫 BLOCKED — HTTP 403</div>
+          <div class="glass-card rounded-xl p-4 border border-green-500/30 w-56 text-center">
+            <i data-lucide="check-circle" class="w-5 h-5 text-green-400 mx-auto mb-1"></i>
+            <div class="text-green-400 font-semibold text-sm">ERP Protected</div>
+            <div class="text-gray-400 text-xs">Database unreachable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-3">
+      <div class="glass-panel rounded-xl p-4 border border-blue-500/20"><div class="text-blue-400 font-bold text-xs mb-1 uppercase">Developer Action</div><div class="text-gray-300 text-sm">Used parameterized queries preventing raw SQL. Input validation rejects special chars.</div></div>
+      <div class="glass-panel rounded-xl p-4 border border-purple-500/20"><div class="text-purple-400 font-bold text-xs mb-1 uppercase">Security Team</div><div class="text-gray-300 text-sm">WAF configured with OWASP Core Rule Set. SIEM alert escalated to SOC Tier 2.</div></div>
+      <div class="glass-panel rounded-xl p-4 border border-green-500/20"><div class="text-green-400 font-bold text-xs mb-1 uppercase">SOAR Response</div><div class="text-gray-300 text-sm">Playbook auto-blocked attacking IP, created ticket, notified SOC in 2.3 seconds.</div></div>
+    </div>
+  </div>
+
+  <!-- Scenario 2: Unauthorized Vendor Payment -->
+  <div class="scenario-card border border-orange-500/20 mb-8 reveal">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center">
+        <i data-lucide="dollar-sign" class="w-7 h-7 text-orange-400"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-3"><h2 class="text-xl font-black text-white">Scenario 2: Unauthorized Vendor Payment</h2><span class="info-tag tag-orange">HIGH</span></div>
+        <p class="text-gray-400 text-sm">Compromised finance account attempts fraudulent $2M vendor payment via ERP</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 mb-6">
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider text-orange-400">Attack Chain</h3>
+        <div class="space-y-3">
+          <div class="soar-step"><div class="w-8 h-8 rounded-lg bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-4 h-4 text-red-400"></i></div><div><div class="font-semibold text-white text-sm">Phishing email targets finance user</div><div class="text-gray-400 text-xs">Fake IT helpdesk reset link captures credentials</div></div></div>
+          <div class="soar-step"><div class="w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-500/30 flex items-center justify-center flex-shrink-0"><i data-lucide="user-check" class="w-4 h-4 text-orange-400"></i></div><div><div class="font-semibold text-white text-sm">Attacker logs in with stolen creds</div><div class="text-gray-400 text-xs">Login from unusual geo: Russia (user is in London)</div></div></div>
+          <div class="soar-step"><div class="w-8 h-8 rounded-lg bg-yellow-500/20 border border-yellow-500/30 flex items-center justify-center flex-shrink-0"><i data-lucide="dollar-sign" class="w-4 h-4 text-yellow-400"></i></div><div><div class="font-semibold text-white text-sm">Creates vendor + initiates $2M payment</div><div class="text-gray-400 text-xs">New vendor created: "Acme Trading" (shell company)</div></div></div>
+          <div class="soar-step active"><div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center flex-shrink-0"><i data-lucide="bell" class="w-4 h-4 text-cyan-400"></i></div><div><div class="font-semibold text-white text-sm">SIEM detects geo anomaly + new vendor</div><div class="text-gray-400 text-xs">Correlation rule: NEW_VENDOR_HIGH_VALUE_PAYMENT fired</div></div></div>
+          <div class="soar-step active"><div class="w-8 h-8 rounded-lg bg-green-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0"><i data-lucide="zap" class="w-4 h-4 text-green-400"></i></div><div><div class="font-semibold text-white text-sm">SOAR freezes payment & disables account</div><div class="text-gray-400 text-xs">Payment blocked. $2M saved. SOC investigating.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Team Response</h3>
+        <div class="space-y-3">
+          <div class="glass-card rounded-xl p-4 border border-blue-500/20">
+            <div class="flex items-center gap-2 mb-2"><i data-lucide="code-2" class="w-4 h-4 text-blue-400"></i><span class="font-bold text-blue-400 text-sm">Developer</span></div>
+            <p class="text-gray-300 text-sm">Implemented dual-approval workflow for payments over $10k. New vendors require 48h verification period.</p>
+          </div>
+          <div class="glass-card rounded-xl p-4 border border-purple-500/20">
+            <div class="flex items-center gap-2 mb-2"><i data-lucide="user" class="w-4 h-4 text-purple-400"></i><span class="font-bold text-purple-400 text-sm">ERP User</span></div>
+            <p class="text-gray-300 text-sm">Finance user reported suspicious email to security team. Enabled MFA after the incident.</p>
+          </div>
+          <div class="glass-card rounded-xl p-4 border border-red-500/20">
+            <div class="flex items-center gap-2 mb-2"><i data-lucide="shield" class="w-4 h-4 text-red-400"></i><span class="font-bold text-red-400 text-sm">Security Team</span></div>
+            <p class="text-gray-300 text-sm">Investigated SIEM geo-anomaly alert. Traced phishing campaign. Reported to law enforcement.</p>
+          </div>
+          <div class="glass-card rounded-xl p-4 border border-orange-500/20">
+            <div class="flex items-center gap-2 mb-2"><i data-lucide="zap" class="w-4 h-4 text-orange-400"></i><span class="font-bold text-orange-400 text-sm">SOAR</span></div>
+            <p class="text-gray-300 text-sm">Auto-disabled account, froze pending payment, created P1 ticket, notified CISO and Finance Director.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 3: Mass Data Exfiltration -->
+  <div class="scenario-card border border-purple-500/20 reveal">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center">
+        <i data-lucide="download" class="w-7 h-7 text-purple-400"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-3"><h2 class="text-xl font-black text-white">Scenario 3: Mass Financial Data Download</h2><span class="critical-badge">CRITICAL</span></div>
+        <p class="text-gray-400 text-sm">Malicious insider downloads 500,000+ financial records from ERP database</p>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider text-purple-400">Exfiltration Timeline</h3>
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-4 border border-purple-500/15 text-center">
+          <div class="text-2xl mb-2">🙍</div>
+          <div class="font-semibold text-white text-sm mb-1">Insider Threat</div>
+          <div class="text-gray-400 text-xs">Finance user queries all records via ERP export function — 500k rows</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-cyan-500/15 text-center">
+          <div class="text-2xl mb-2">🔍</div>
+          <div class="font-semibold text-white text-sm mb-1">SIEM Detects</div>
+          <div class="text-gray-400 text-xs">Anomaly: 500k rows exported — baseline is 200 rows/day. Alert fired.</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-red-500/15 text-center">
+          <div class="text-2xl mb-2">👮</div>
+          <div class="font-semibold text-white text-sm mb-1">SOC Investigates</div>
+          <div class="text-gray-400 text-xs">SOC Tier 2 reviews query logs, confirms insider exfiltration, escalates.</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border border-green-500/15 text-center">
+          <div class="text-2xl mb-2">⚡</div>
+          <div class="font-semibold text-white text-sm mb-1">SOAR Blocks</div>
+          <div class="text-gray-400 text-xs">Account suspended, HR notified, legal hold placed, forensic imaging started.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="glass-panel rounded-xl p-4 border border-purple-500/20 text-center">
+        <div class="text-2xl font-black text-purple-400 mb-1">4.1 min</div>
+        <div class="text-gray-400 text-sm">Detection Time</div>
+      </div>
+      <div class="glass-panel rounded-xl p-4 border border-cyan-500/20 text-center">
+        <div class="text-2xl font-black text-cyan-400 mb-1">7.8 min</div>
+        <div class="text-gray-400 text-sm">Containment Time</div>
+      </div>
+      <div class="glass-panel rounded-xl p-4 border border-green-500/20 text-center">
+        <div class="text-2xl font-black text-green-400 mb-1">$0</div>
+        <div class="text-gray-400 text-sm">Data Exfiltrated (DLP blocked)</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="py-10 px-6 border-t border-white/05 text-center text-gray-500 text-sm">ERP Security Architecture Portal</footer>
+
+<script src="nav.js"></script><script src="main.js"></script>
+<script>injectNav('scenarios.html');</script>
+</body>
+</html>
